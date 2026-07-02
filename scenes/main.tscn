@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://cfjxtk2vb5gqb"]
+
+[ext_resource type="Script" uid="uid://ch2q6j8mjks6u" path="res://scripts/main.gd" id="1_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://ctw0do3mknmis" path="res://scenes/ball.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://bijmlsu6qbndy" path="res://scenes/defender.tscn" id="3_sugp2"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_0wfyh"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_o5qli"]
+distance = -648.0
+
+[sub_resource type="Curve2D" id="Curve2D_0wfyh"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 1, 0, 0, 0, 0, 478, -1, 0, 0, 0, 0, 477, 759, 0, 0, 0, 0, -3, 758, 0, 0, 0, 0, 0, 0)
+}
+point_count = 6
+
+[node name="Main" type="Node" unique_id=384381037]
+script = ExtResource("1_0wfyh")
+defender_scene = ExtResource("3_sugp2")
+
+[node name="Ball" parent="." unique_id=1182473483 instance=ExtResource("1_o5qli")]
+position = Vector2(110, 65)
+
+[node name="Walls" type="Node" parent="." unique_id=677725861]
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=941443365]
+position = Vector2(0, 1)
+physics_material_override = SubResource("PhysicsMaterial_0wfyh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=1233132680]
+shape = SubResource("WorldBoundaryShape2D_o5qli")
+
+[node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=1266285780]
+position = Vector2(881, 417)
+rotation = 3.1415927
+physics_material_override = SubResource("PhysicsMaterial_0wfyh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=231770203]
+position = Vector2(296, -230.99998)
+shape = SubResource("WorldBoundaryShape2D_o5qli")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=503450477]
+position = Vector2(786, 417)
+rotation = -1.5707964
+physics_material_override = SubResource("PhysicsMaterial_0wfyh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=252455242]
+position = Vector2(129.00006, -953)
+shape = SubResource("WorldBoundaryShape2D_o5qli")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=1832124316]
+position = Vector2(799, 394)
+rotation = 1.5707964
+physics_material_override = SubResource("PhysicsMaterial_0wfyh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=1684440968]
+position = Vector2(-87.99997, 150.99994)
+shape = SubResource("WorldBoundaryShape2D_o5qli")
+
+[node name="DefenderPath" type="Path2D" parent="." unique_id=2014367790]
+curve = SubResource("Curve2D_0wfyh")
+
+[node name="DefenderSpawnLocation" type="PathFollow2D" parent="DefenderPath" unique_id=435574100]
+rotation = 0.19739556
+
+[node name="Defender" parent="." unique_id=1884024996 instance=ExtResource("3_sugp2")]
+position = Vector2(66, 57)
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1307726594]
+wait_time = 0.5
+one_shot = true
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=1076262518]
+
+[node name="DefenderTimer" type="Timer" parent="." unique_id=1422136003]
+wait_time = 2.0
+
+[connection signal="hit" from="Ball" to="." method="_on_ball_hit"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="DefenderTimer" to="." method="_on_defender_timer_timeout"]

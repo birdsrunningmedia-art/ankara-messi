@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bijmlsu6qbndy"]
+
+[ext_resource type="Script" uid="uid://dpqyful4lmvy2" path="res://scripts/defender.gd" id="1_2g18h"]
+[ext_resource type="Texture2D" uid="uid://45feexaotk5a" path="res://arts/Obstacles/FrancePlayer/happy.png" id="1_5groj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5groj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5groj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2g18h"]
+
+[node name="Defender" type="RigidBody2D" unique_id=1884024996 groups=["defender"]]
+collision_layer = 2
+gravity_scale = 0.0
+script = ExtResource("1_2g18h")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1269867502]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_5groj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=579728441]
+shape = SubResource("CapsuleShape2D_2g18h")
